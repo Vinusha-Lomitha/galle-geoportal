@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Galle Fort",
+        "category": "Historical Site",
+        "description": "A 16th-century Portuguese built and Dutch fortified heritage site."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [80.2173, 6.0258]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Galle Lighthouse",
+        "category": "Landmark",
+        "description": "Sri Lanka's oldest light station, established in 1848."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [80.2195, 6.0248]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "National Maritime Museum",
+        "category": "Museum",
+        "description": "Housed in a 1671 Dutch warehouse, showcasing marine artifacts."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [80.2185, 6.0275]
+      }
+    }
+  ]
+}

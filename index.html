@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galle Geo-Platform | Village Identity</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 1. LANDING / HERO SECTION -->
+    <header class="hero" id="home">
+        <!-- REPLACE with your own video file -->
+        <video autoplay loop muted playsinline class="hero-video" poster="images/fallback-bg.jpg">
+            <source src="videos/galle-hero.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="gsap-reveal">DISCOVER GALLE</h1>
+            <p class="tagline gsap-reveal">Where vibrant heritage meets the southern coastline.</p>
+            <div class="hero-buttons gsap-reveal">
+                <a href="#about" class="btn btn-primary">Explore City</a>
+                <a href="#geoportal" class="btn btn-secondary">Explore Geo-Portal</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <!-- 2. NAVIGATION BAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Galle<span>Geo</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#history">History</a></li>
+                <li><a href="#geoportal">Geo-Portal</a></li>
+                <li><a href="#culture">Culture</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3. ABOUT THE VILLAGE -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About Galle</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Located in the Southern Province of Sri Lanka, Galle is a city defined by its rich history, coastal geography, and administrative significance. Functioning as the Provincial Capital, it represents a unique intersection of colonial heritage and modern urban planning [1].</p>
+                </div>
+                <div class="stat-cards">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3 class="counter" data-target="112252">0</h3>
+                        <p>Population</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-map"></i>
+                        <h3 class="counter" data-target="16">0</h3>
+                        <p>Area (km²)</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-mountain"></i>
+                        <h3 class="counter" data-target="13">0</h3>
+                        <p>Elevation (m)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. HISTORY & HERITAGE -->
+    <section id="history" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Historical Timeline</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1505</h3>
+                        <p>Arrival of the Portuguese and initial fortification.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1640</h3>
+                        <p>Dutch takeover and the construction of the extensive Galle Fort.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1796</h3>
+                        <p>British era begins; administrative structures expanded.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>1988</h3>
+                        <p>Galle Fort designated as a UNESCO World Heritage Site.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6 & 8. INTERACTIVE GEO-PORTAL & MAP INFO -->
+    <section id="geoportal" class="section">
+        <div class="container">
+            <h2 class="section-title">Interactive Geo-Portal</h2>
+            <p class="section-subtitle">Explore the spatial distribution of landmarks, infrastructure, and boundaries in Galle.</p>
+            
+            <div class="map-container">
+                <div id="map"></div>
+                <!-- 7. GEOSPATIAL DATA DOWNLOAD -->
+                <div class="data-download">
+                    <h4>Spatial Data Download</h4>
+                    <p>Educational datasets for Town Planning analysis.</p>
+                    <a href="data/boundary.geojson" download class="btn btn-sm btn-outline"><i class="fas fa-download"></i> City Boundary</a>
+                    <a href="data/attractions.geojson" download class="btn btn-sm btn-outline"><i class="fas fa-download"></i> Attractions</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. VILLAGE STATISTICS (Chart.js) -->
+    <section id="statistics" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Spatial Land Use Statistics</h2>
+            <div class="chart-container">
+                <canvas id="landUseChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12 & 13. CONTACT & FEEDBACK -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Community & Feedback</h2>
+            <div class="contact-grid">
+                <div class="contact-form-container">
+                    <form id="feedbackForm">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <select required>
+                            <option value="">Select Category...</option>
+                            <option value="feedback">General Feedback</option>
+                            <option value="data">Data Correction</option>
+                            <option value="attraction">Suggest Attraction</option>
+                        </select>
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                        <button type="submit" class="btn btn-primary">Submit Feedback</button>
+                    </form>
+                    <div id="formSuccess" class="hidden">Thank you! Your feedback has been recorded.</div>
+                </div>
+                
+                <div class="project-info">
+                    <h3>Project Details</h3>
+                    <div class="info-card">
+                        <p><strong>Developed by:</strong> [Your Name Here]</p>
+                        <p><strong>Assignment:</strong> Communication Technologies</p>
+                        <p><strong>Degree:</strong> BSc (Hons) Town & Country Planning</p>
+                        <p><strong>Institution:</strong> University of Moratuwa</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Town & Country Planning Project - UoM. Data for educational purposes.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>
